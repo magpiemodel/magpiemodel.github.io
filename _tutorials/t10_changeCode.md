@@ -10,7 +10,7 @@ author: Florian Humpenöder
 level: 4
 requirements:
   - A GitHub Codespace for MAgPIE — GAMS, R (with the `gms` and `magpie4` packages) and a MAgPIE checkout are pre-installed
-  - The MAgPIE default input data — download it once via `Rscript start.R` -> `download_data` (skip this if it is still present from a previous session)
+  - The MAgPIE default input data — download it once via `Rscript start.R` -> `download data` (skip this if it is still present from a previous session)
 lessonsContent:
   - adding a new module realization
   - changing the MAgPIE GAMS code

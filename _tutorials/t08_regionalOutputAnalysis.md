@@ -37,7 +37,7 @@ exercises:
   solution: "1. open a command window in the main MAgPIE model folder\n
                2. run `Rscript output.R`\n
                3. select the model run by typing in the respective number and press `ENTER`\n
-               4. select `rds_report` by typing in its number and press `ENTER`\n
+               4. select `rds report` by typing in its number and press `ENTER`\n
                5. select `Direct execution` by typing in its number and press `ENTER`\n
                (the numbers in the menus can differ between systems, so always check the list)\n"
 - task: "Start the interactive scenario analysis tool using the shinyresults R library,

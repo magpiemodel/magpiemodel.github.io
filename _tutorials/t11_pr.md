@@ -31,7 +31,7 @@ exercises:
   - task: "Ensure that your GAMS code compiles."
     solution: "1. Open a terminal and navigate to your main MAgPIE directory\n
                2. Ensure that you have checked out the correct branch\n
-               3. Run `Rscript start.R` and select `compilation_check` by typing in its number\n
+               3. Run `Rscript start.R` and select `compilation check` by typing in its number\n
                (this downloads the input data if needed and runs `gams main.gms action=c`)"
   - task: "Ensure that the documentation for MAgPIE is successful derived"
     solution: "1. Open an R session within your model's main directory\n
@@ -306,10 +306,10 @@ risk in merging them. Choose one label from the [label list](https://github.com/
 1. **Document your changes**. Add your changes to `CHANGELOG.md`, add in-code documentation comments where relevant,
 describe changes of module interfaces in the module documentation, and run `goxygen::goxygen()` to check that the documentation works.
 1. **Perform test runs**. What you need to run depends on the label:
-   - `low risk`: a compilation check. Run `Rscript start.R` and select `compilation_check`.
+   - `low risk`: a compilation check. Run `Rscript start.R` and select `compilation check`.
    This also downloads the input data if needed.
    - `medium risk`: a default run (`Rscript start.R`, select `default`). Check the logs for errors and warnings and fill in the performance section.
-   - `high risk`: the test runs (`Rscript start.R`, select `test_runs`). Check the logs, compare with a default run of the PR target branch,
+   - `high risk`: the test runs (`Rscript start.R`, select `test runs`). Check the logs, compare with a default run of the PR target branch,
    provide comparison plots of the major indicators (land-use, emissions, food prices, land-use intensity) and fill in the performance section.
 1. **Reporting produces no errors and no new warnings**.
 1. **Performance**. For medium and high risk changes, report the runtime of a default run with your changes. Ideally additions

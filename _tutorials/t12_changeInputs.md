@@ -206,7 +206,7 @@ cfg$repositories <- append(list("https://rse.pik-potsdam.de/data/magpie/public"=
                            getOption("magpie_repos"))
 ```
 
-With this setup, the download script (`Rscript start.R` -> `download_data`) will first look into the public repo and secondly into your local
+With this setup, the download script (`Rscript start.R` -> `download data`) will first look into the public repo and secondly into your local
 repo for downloading the files specified in `cfg$input`.
 
 ## Exercises
