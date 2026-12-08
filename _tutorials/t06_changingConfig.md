@@ -3,9 +3,9 @@ layout: tutorial
 title:  Update model settings
 shortID: config
 image: assets/images/generic/pic06.jpg
-lastUpdated:   2025-06-16
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.10.1
+modelVersion: 4.14.2
 author: 
   - am
   - dl
@@ -24,16 +24,16 @@ exercises:
                2. Substitute the current title (typically `default`) by a title describing the run you want to make, e.g. `cfg$title <- \"magpieWorkshopTutorial06\"`."
   - task: "By editing the corresponding setting in the default.cfg file, change the model time steps
            to the set \"quicktest\". Additionally, find out which years are include in this set (without running the model)."
-    solution: "1. Find the corresponding setting the config file by searching for `cfg$gms$c_timesteps` (line 133).\n
+    solution: "1. Find the corresponding setting the config file by searching for `cfg$gms$c_timesteps` (line 150).\n
                2. Change the current time steps set (typically `\"coup2100\"`) to `\"quicktest\"`, i.e. 
                   `gms$c_timesteps <- \"quicktest\"`.\n
                3. Open the file **core/sets.gms** and find the definition of the set by searching 
                   for `\"quicktest\"` (line 196). The set includes the years y1995, y2010, y2025."
   - task: "By editing the corresponding setting in the default.cfg file, change the model configuration such that 
            only the output script \"output_check\" is run."
-    solution: "1. Find the corresponding setting the config file by searching for `cfg$output` (line 2349).\n
+    solution: "1. Find the corresponding setting the config file by searching for `cfg$output` (line 2470).\n
                2. Change the current output scripts (typically 
-                  `c(\"output_check\", \"extra/disaggregation\"), \"rds_report\"`) 
+                  `c(\"output_check\", \"extra/disaggregation\", \"rds_report\")`) 
                   to only include `\"output_check\"`, i.e. 
                   `cfg$output <- c(\"output_check\")`.\n"
   - task: "Start a MAgPIE run using the updated model settingsfrom exercises 1-3."
@@ -80,13 +80,13 @@ The MAgPIE config file is called **default.cfg** and located within the
 **config folder**. To open the MAgPIE config file follow the following
 procedure:
 
-1. Naviagte to the folder where you have cloned MAgPIE.
+1. Navigate to the folder where you have cloned MAgPIE.
 2. Look for the folder named **config**.
 3. Within this **config** folder, look for the file **default.cfg**.
 4. Right click on **default.cfg** file and open it with a text editor
 of your choice.
 
-The first few lines of **deafult.cfg** file should look like the
+The first few lines of **default.cfg** file should look like the
 following (with licence text on top):
 
 ``` r
@@ -102,16 +102,16 @@ cfg <- list()
 cfg$title <- "default"
 
 # path to the submodel to be used relative to main model folder
-cfg$model <- "main.gms"   #def = "main.gms"
+cfg$model <- "main.gms"   # def = "main.gms"
 
 #### input settings ####
 
 # which input data sets should be used?
-cfg$input <- c(regional    = "rev4.131_h12_magpie.tgz",
-               cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
-               validation  = "rev4.131_h12_92e02314_validation.tgz",
-               additional  = "additional_data_rev4.65.tgz",
-               calibration = "calibration_H12_FAO_01Apr26.tgz")
+cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
+               cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
+               validation  = "rev4.137_h12_92e02314_validation.tgz",
+               additional  = "additional_data_rev4.78.tgz",
+               calibration = "calibration_H12_FAO_30Sep26.tgz")
 ```
 
 ### Content of the config file
@@ -161,7 +161,6 @@ the respective setting.
 | cfg$files2export     | Files copied to output folder                                                         |
 | cfg$runstatistics    | Folder run statistics location                                                        |
 | cfg$model\_name      | Name of the overall model                                                             |
-| cfg$model\_version   | Model version                                                                         |
 | cfg$developer\_mode  | Developer mode                                                                        |
 | cfg$debug            | Debugging mode                                                                        |
 
@@ -203,7 +202,7 @@ cfg$title <- "titleOfYourChoice"
 Usually the **title** setting helps in creating the name of the
 **results** folder inside the **output** folder of the model. You can
 see this setting by searching for `cfg$results_folder` in default.cfg file
-(line 2349):
+(line 2475):
 
 ``` r
 cfg$results_folder <- "output/:title::date:"
@@ -230,7 +229,7 @@ also run MAgPIE with ten year time steps (or a combination thereof).
 
 
 Current time step setting can be found by looking for the following text
-in the deafult.cfg file (line 133):
+in the default.cfg file (line 150):
 
 ``` r
 cfg$gms$c_timesteps
@@ -241,7 +240,7 @@ y1995, y2000, y2005, y2010, y2015, y2020, y2025, y2030, y2035, y2040, y2045,
 y2050, y2055, y2060, y2070, y2080, y2090 and y2100.
 
 The full set of possible **time step settings** can be found in the core sets
-defined in the model code under **core/sets.gms** (lines 177--217).
+defined in the model code under **core/sets.gms** (lines 184--217).
 
 Similar to how we updated the title, you can simply delete the default 
 set “coup2100” from the line containing
@@ -262,18 +261,18 @@ change the model time steps to the set \"quicktest\".
 > Question: If you start a MAgPIE run with `"quicktest"` as time steps 
 setting, which years would be included?
 
-### Changing the ouputs generated
+### Changing the outputs generated
 
 MAgPIE is also capable of generating some stylized outputs which can be
 created automatically once the model run is finished. To see the current
 output generation settings, look for the following text in the
-default.cfg file (line 2344):
+default.cfg file (line 2470):
 
 ``` r
 cfg$output
 ```
 
-These ouputs can be based on **single** run of the model or can
+These outputs can be based on **single** run of the model or can
 also be **comparative** in nature where the comparison is made between
 two or more runs.
 
