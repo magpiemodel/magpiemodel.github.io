@@ -41,12 +41,13 @@ exercises:
                2. `renv::install('magclass@7.5.0')`\n
                3. `renv::install('pik-piam/madrat')` (or your own fork, optionally with `ref = '<commit hash>'`)\n
                4. `gert::git_clone('https://github.com/pik-piam/madrat.git', './local-madrat'); renv::install('./local-madrat')`\n
-               5. `renv::remove('madrat')`\n
-               6. `renv::update(exclude = 'renv')`\n
-               7. `renv::update('magclass')`\n
-               8. `renv::snapshot()`\n
-               9. `renv::install('magclass@7.5.0'); renv::status()`\n
-               10. `piamenv::archiveRenv()`"
+               5. `renv::update(exclude = 'renv')`\n
+               6. `renv::update('magclass')`\n
+               7. `renv::snapshot()` (this writes a renv.lock into the main folder; delete it afterwards with `file.remove('renv.lock')`, because the main renv should not have one)\n
+               8. `renv::install('magclass@7.5.0'); renv::status()`\n
+               9. `piamenv::archiveRenv()`\n
+               10. `renv::remove('madrat')` (do this last: many packages need madrat, so `renv::snapshot()` and `piamenv::archiveRenv()` fail while it is missing)\n
+               11. `piamenv::restoreRenv()` and choose the renv.lock you just archived, to get madrat and all other packages back"
 categories: tutorial
 published: true
 ---

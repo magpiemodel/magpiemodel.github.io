@@ -295,7 +295,8 @@ start_run(cfg, codeCheck = FALSE)
 
 and launch it with `Rscript start.R runscripts=pop_growth submit=direct` (or run
 `Rscript start.R` without arguments for an interactive menu to pick the start script
-and submission type). `start_run` writes the config's settings into `main.gms`, so
+and submission type). Even with arguments, `start.R` first checks for package updates
+and may ask `Update now? (Y/n)`, so answer this question in the terminal. `start_run` writes the config's settings into `main.gms`, so
 running this script also resets the `$setglobal` lines edited during the quick test
 back to their configured values.
 

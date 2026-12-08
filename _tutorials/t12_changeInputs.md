@@ -278,7 +278,7 @@ steeply the cost rises with land use intensity. The active scenario is selected 
 `cfg$gms$c13_tccost` in the start script (default: `"medium"`). The available scenario
 names are defined in the `scen13` set in `modules/13_tc/endo_jan22/sets.gms`.
 
-Create a patch that adds a `custom` column to both CSV files and extends the `scen13`
+Create a patch that adds a `custom` column to both CSV files, and extend the `scen13`
 set in `sets.gms` to include `custom`. For the `custom` scenario:
 
   - **Exponent** (`f13_tc_exponent.cs3`): use a value of 3.0 for all years.
@@ -290,25 +290,23 @@ set in `sets.gms` to include `custom`. For the `custom` scenario:
 Then write a start script that sets `cfg$gms$c13_tccost <- "custom"` and compares a
 default run against a run using the more ambitious, steeper TC cost curve.
 
-> **Note:** The directory structure inside the patch archive must mirror the MAgPIE
-> folder layout so that files are extracted to the right locations.
+> **Note:** A patch can only replace input files, i.e. files that are listed in one of the
+> `files` lists in the `input` folders of the modules (here `modules/13_tc/input/files`).
+> Put these files directly into the top level of the patch archive, without sub-folders:
+> MAgPIE distributes them by their file name. Code files such as `sets.gms` are not input
+> files, so a patch cannot change them. Edit `sets.gms` directly in the code instead.
 
 Solution:
 
 ``` r
-# Create staging directories that mirror the MAgPIE folder structure
-dir.create("patch_inputdata/patch_tc_custom/modules/13_tc/input",
-           recursive = TRUE)
-dir.create("patch_inputdata/patch_tc_custom/modules/13_tc/endo_jan22",
-           recursive = TRUE)
+# Create a staging directory for the patch (flat, no sub-folders)
+dir.create("patch_inputdata/patch_tc_custom", recursive = TRUE)
 
-# Copy the three files to patch
+# Copy the two input files to patch
 file.copy("modules/13_tc/input/f13_tc_factor.cs3",
-          "patch_inputdata/patch_tc_custom/modules/13_tc/input/.")
+          "patch_inputdata/patch_tc_custom/.")
 file.copy("modules/13_tc/input/f13_tc_exponent.cs3",
-          "patch_inputdata/patch_tc_custom/modules/13_tc/input/.")
-file.copy("modules/13_tc/endo_jan22/sets.gms",
-          "patch_inputdata/patch_tc_custom/modules/13_tc/endo_jan22/.")
+          "patch_inputdata/patch_tc_custom/.")
 ```
 
 The `custom` column can be added to the two CSV files in two equivalent
@@ -319,15 +317,15 @@ them as plain tables with base R, or read them as magclass objects.
 
 ``` r
 # Exponent: curve of 3.0 for all years
-df_exp <- read.csv("patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_exponent.cs3",
+df_exp <- read.csv("patch_inputdata/patch_tc_custom/f13_tc_exponent.cs3",
                    comment.char = "*")
 df_exp$custom <- 3.0
 write.csv(df_exp,
-          "patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_exponent.cs3",
+          "patch_inputdata/patch_tc_custom/f13_tc_exponent.cs3",
           row.names = FALSE, quote = FALSE)
 
 # Factor: medium through 2020, then a more ambitious (cheaper) pathway from 2025
-df_fac <- read.csv("patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_factor.cs3",
+df_fac <- read.csv("patch_inputdata/patch_tc_custom/f13_tc_factor.cs3",
                    comment.char = "*")
 df_fac$custom <- df_fac$medium
 yrs <- as.integer(sub("y", "", df_fac$dummy))
@@ -336,7 +334,7 @@ df_fac$custom[yrs == 2030] <- 1408
 df_fac$custom[yrs == 2035] <- 1276
 df_fac$custom[yrs >= 2040] <- 1144
 write.csv(df_fac,
-          "patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_factor.cs3",
+          "patch_inputdata/patch_tc_custom/f13_tc_factor.cs3",
           row.names = FALSE, quote = FALSE)
 ```
 
@@ -346,34 +344,33 @@ write.csv(df_fac,
 library(magclass)
 
 # Exponent: curve of 3.0 for all years
-m_exp <- read.magpie("patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_exponent.cs3")
+m_exp <- read.magpie("patch_inputdata/patch_tc_custom/f13_tc_exponent.cs3")
 m_exp <- add_columns(m_exp, addnm = "custom", dim = 3.1)
 m_exp[, , "custom"] <- 3.0
-write.magpie(m_exp, "patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_exponent.cs3")
+write.magpie(m_exp, "patch_inputdata/patch_tc_custom/f13_tc_exponent.cs3")
 
 # Factor: medium through 2020, then a more ambitious (cheaper) pathway from 2025
-m_fac <- read.magpie("patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_factor.cs3")
+m_fac <- read.magpie("patch_inputdata/patch_tc_custom/f13_tc_factor.cs3")
 m_fac <- add_columns(m_fac, addnm = "custom", dim = 3.1)
 m_fac[, , "custom"] <- m_fac[, , "medium"]
 m_fac[, c(2025, 2030, 2035), "custom"] <- c(1540, 1408, 1276)
 m_fac[, seq(2040, 2150, 5), "custom"] <- 1144
-write.magpie(m_fac, "patch_inputdata/patch_tc_custom/modules/13_tc/input/f13_tc_factor.cs3")
+write.magpie(m_fac, "patch_inputdata/patch_tc_custom/f13_tc_factor.cs3")
 ```
 
-Continue (with either option) by extending the `scen13` set and packaging
-the patch:
+Continue (with either option) by packaging the patch, and extend the `scen13`
+set directly in the model code:
 
 ``` r
-# Extend the scen13 set in sets.gms to include 'custom'
-sets_lines <- readLines("patch_inputdata/patch_tc_custom/modules/13_tc/endo_jan22/sets.gms")
-sets_lines <- gsub("/low, medium, high/", "/low, medium, high, custom/", sets_lines)
-writeLines(sets_lines,
-           "patch_inputdata/patch_tc_custom/modules/13_tc/endo_jan22/sets.gms")
-
 # Package and clean up
 gms::tardir(dir     = "patch_inputdata/patch_tc_custom",
             tarfile = "patch_inputdata/patch_tc_custom.tgz")
 unlink("patch_inputdata/patch_tc_custom", recursive = TRUE)
+
+# Extend the scen13 set in sets.gms to include 'custom' (code file, not part of the patch)
+sets_lines <- readLines("modules/13_tc/endo_jan22/sets.gms")
+sets_lines <- gsub("/low, medium, high/", "/low, medium, high, custom/", sets_lines)
+writeLines(sets_lines, "modules/13_tc/endo_jan22/sets.gms")
 ```
 
 Start script comparing default vs. custom TC costs:
@@ -405,7 +402,7 @@ cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
 start_run(cfg, codeCheck=FALSE)
 ```
 
-After running, restore `sets.gms` since it is git-tracked:
+After running, restore `sets.gms`, because you changed a git-tracked code file:
 
 ``` bash
 git checkout modules/13_tc/endo_jan22/sets.gms

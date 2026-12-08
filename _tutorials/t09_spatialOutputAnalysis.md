@@ -11,21 +11,21 @@ level: 3
 requirements:
   - Local copy of the MAgPIE model (<https://github.com/magpiemodel/magpie>)
   - Have R installed (<https://www.r-project.org/>)
-  - Have R packages `madrat`, `magclass` and `luplot` installed
+  - Have R packages `magclass` and `terra` installed
 lessonsContent:
   - Know how to generate and where to find spatially explicit output data (NetCDF & _magclass_-format)
   - Data visualisation with the Panoply NetCDF Data Viewer
   - Learn how to make animated time series with output data
-  - Use the `luplot` package for spatial visualisation of magclass objects in R
+  - Use the `terra` package for spatial visualisation of magclass objects in R
 exercises:
   - task: "Read the file `cell.land_0.5.mz` from the MAgPIE output folder into R and assign it to an object `x`"
     solution: "`x <- read.magpie('<path-to-output-subfolder>/cell.land_0.5.mz')`"
   - task: "How many 0.5 degree grid cells, time steps and land use types does the object `x` contain? Also use `magclass::getComment()` to find out in which unit the data is stored."
-    solution: "Find out how many 0.5 degree grid cells, time steps and land use types `x` contains by using `str(x)`. You will find out that for default runs `x` covers one time step per simulated year (18 for the default time steps `coup2100`) and 7 land use types; `magclass::ncells(x)` gives the number of grid cells. `magclass::getComment(x)` gives `'unit: Mha per grid-cell'`"
+    solution: "Find out how many 0.5 degree grid cells, time steps and land use types `x` contains by using `str(x)`. You will find out that for default runs `x` covers 67420 grid cells, 19 time steps (y1985 plus the 18 simulated time steps of `coup2100`) and 7 land use types. `magclass::getComment(x)` gives `'unit: Mha per grid-cell'`"
   - task: "Calculate the difference in cropland area per grid cell between 2015 and 2050 and store the difference in an object called `cropDiff`."
     solution: "`cropDiff <- x[,'y2050', 'crop'] - x[,'y2015', 'crop']`"
-  - task: "Plot the difference in cropland area per grid cell between 2015 and 2050 using `luplot::plotmap2()`. See also `?plotmap2` for further plotting options."
-    solution: "`luplot::plotmap2(cropDiff, legend_range = c(-0.25, 0.25))`"
+  - task: "Plot the difference in cropland area per grid cell between 2015 and 2050 as a map, using `magclass::as.SpatRaster()` and `terra::plot()`. See also `?terra::plot` for further plotting options."
+    solution: "`terra::plot(as.SpatRaster(cropDiff), range = c(-0.25, 0.25), col = hcl.colors(50, 'PiYG'))`"
 
 published: true
 ---
@@ -56,7 +56,7 @@ Spatially explicit MAgPIE output is usually stored in the MAgPIE-own _magclass_-
 
 The script `"extra/convertToNetCDF"` can also be manually executed after a running the model via the `Rscript output.R`.
 
-We will first cover the handling and visualisation of spatial outputs in the NetCDF format by using the NetCDF data visualisation tool _Panoply_. The _magclass_-format can be read-in and processed in R by using the R-packages `magclass` or `luplot` for visualisation. We will come back to this, however, at a later stage.
+We will first cover the handling and visualisation of spatial outputs in the NetCDF format by using the NetCDF data visualisation tool _Panoply_. The _magclass_-format can be read-in and processed in R by using the R-package `magclass`, and `terra` for visualisation. We will come back to this, however, at a later stage.
 
 ### Installing _Panoply_
 
@@ -138,9 +138,9 @@ In order to display relative changes, set _Array 1: crop_ to 'None (leave fixed)
 
 ![Panoply download](../assets/images/tutorials/t08_animation_progress.png)
 
-## Analysis of spatial outputs in R using the _magclass_ and _luplot_ libraries
+## Analysis of spatial outputs in R using the _magclass_ and _terra_ libraries
 
-For further analysis and processing of spatial MAgPIE projections beyond visual interpretation, spatial outputs can be imported and analysed in R using the packages `magclass` (<https://github.com/pik-piam/magclass>) and `luplot` (<https://github.com/pik-piam/luplot>). `magclass` provides a range of tools for handling MAgPIE's own _magclass_-format (ending '.mz') for storing spatio-temporal data. The `magclass` package also includes a vignette that describes the functionality of the package, including examples on how to handle spatio-temporal MAgPIE data.
+For further analysis and processing of spatial MAgPIE projections beyond visual interpretation, spatial outputs can be imported and analysed in R using the packages `magclass` (<https://github.com/pik-piam/magclass>) and `terra` (<https://rspatial.github.io/terra/>). `magclass` provides a range of tools for handling MAgPIE's own _magclass_-format (ending '.mz') for storing spatio-temporal data. The `magclass` package also includes a vignette that describes the functionality of the package, including examples on how to handle spatio-temporal MAgPIE data.
 
 We can make ourselves familiar with the `magclass` package by opening an R (R Studio) session. Find the _output_ folder of your local MAgPIE version and set the working directory to the subfolder containing the results of a finished model run.
 
@@ -179,17 +179,15 @@ We can also compute the difference for all land classes simultaneously by typing
 allDiff <- x[,'y2050',] - x[,'y2015',]
 ```
 
-Now, let us load the library `luplot` and look at the help pages:
-
-``` r
-library(luplot)
-?luplot
-```
-
-The library contains helpful functions for plotting `magclass` objects in different ways, e.g. `plotmap2` that transfers data stored in a `magclass` object to a simple map. However, we cannot plot all data at the same time. Therefore, we need to select a time step and a variable that we want to look at. Here, we choose the year `y2050` and the variable primary forest again. In `plotmap2` we can also define the upper and lower boundary of the legend via `legend_range`.
+To draw a map, we convert a `magclass` object into a raster with `as.SpatRaster()`
+from `magclass` and plot it with the `terra` package. We cannot plot all data at the same
+time. Therefore, we need to select a time step and a variable that we want to look at.
+Here, we choose the year `y2050` and the variable primary forest again. With `range`
+we can also define the upper and lower boundary of the legend:
 
 ```r
-luplot::plotmap2(x[,'y2050', 'primforest'], legend_range = c(0, 0.3))
+library(terra)
+plot(as.SpatRaster(x[,'y2050', 'primforest']), range = c(0, 0.3))
 ```
 
-![Panoply download](../assets/images/tutorials/t08_plotmap.png)
+![Primary forest area per grid cell in 2050](../assets/images/tutorials/t09_terra_primforest.png)
