@@ -3,9 +3,9 @@ layout: tutorial
 title:  Git pull requests - feeding back
 shortID: pr
 image: assets/images/generic/pic11.jpg
-lastUpdated: 2022-03-03
+lastUpdated: 2026-12-08
 model: MAgPIE
-modelVersion: 4.4.0
+modelVersion: 4.14.2
 author: mc
 level: 3
 requirements:
@@ -31,11 +31,11 @@ exercises:
   - task: "Ensure that your GAMS code compiles."
     solution: "1. Open a terminal and navigate to your main MAgPIE directory\n
                2. Ensure that you have checked out the correct branch\n
-               3. Run `Rscript start.R` and download the input data (`3: download data`)\n
-               4. Within your terminal, run `gams main.gms action=c`"
+               3. Run `Rscript start.R` and select `compilation_check` by typing in its number\n
+               (this downloads the input data if needed and runs `gams main.gms action=c`)"
   - task: "Ensure that the documentation for MAgPIE is successful derived"
     solution: "1. Open an R session within your model's main directory\n
-               2. Run `goxygen::goxygen()`"
+               2. Run `goxygen::goxygen()` (or run `make docs` in a terminal)"
 categories: tutorial
 published: true
 ---
@@ -95,6 +95,10 @@ Below is a step-by-step guide to submitting a pull request, from committing to y
 to filling out the PR template itself. For the purposes of this tutorial, the PR includes a
 new output script, `FSEC_environmentalPollutants.R`.
 
+> Note: the example and the screenshots in this tutorial are from 2022. Some buttons
+> on GitHub and the content of some files look different today, but the steps are the same.
+> The PR template and the `CHANGELOG.md` format shown below are as in MAgPIE 4.14.2.
+
 ---
 
 ## On your local fork
@@ -106,13 +110,13 @@ In general one should either create branches off of your fork of `develop` branc
 change the fork's `develop` branch itself.
 
 When developing the MAgPIE model, please following the coding etiquette available 
-[here](https://rse.pik-potsdam.de/doc/magpie/4.4.0/).
+[here](https://rse.pik-potsdam.de/doc/magpie/4.14.2/).
 
 This is the output script, currently on the `develop` branch of my local, forked repository 
 (`mscrawford/magpiemodel:develop`), that will be included into the `magpiemodel:develop` branch:
 
 ```R
-# |  (C) 2008-2022 Potsdam Institute for Climate Impact Research (PIK)
+# |  (C) 2008-2025 Potsdam Institute for Climate Impact Research (PIK)
 # |  authors, and contributors see CITATION.cff file. This file is part
 # |  of MAgPIE and licensed under AGPL-3.0-or-later. Under Section 7 of
 # |  AGPL-3.0, you are granted additional permissions described in the
@@ -172,45 +176,31 @@ later merging them.
 
 It's critically important that you **add your various changes to the `CHANGELOG.md`** in the base 
 directory of your fork. This enables us to trace developments over time and, eventually, 
-package them cleanly into release candidates. Below is the current state of the unreleased MAgPIE 
-develop branch:
+package them cleanly into release candidates. Below is a shortened example of the unreleased part
+of the `CHANGELOG.md` on the MAgPIE develop branch:
 
 ```md
 # Changelog
 
 All notable changes to this project will be documented in this file.
-The format is based on [Keep a Changelog](https:/keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https:/semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
 ## [Unreleased]
 
 ### changed
- - **scripts** added new disaggregation script to provide grid cell level BII
- - **inputs** updated non-agricultural water use scenarios (watdem_nonagr_grper.cs3)
- - **config** included switch for non-agricultural water demand (s42_watdem_nonagr_scenario) in scenario_config.csv
- - **config** included SHAPE SDP scenarios in scenario_config.csv
- - **34_urban** added set urban_scen34 and the switch c34_urban_scenario
- - **35_natveg** corrected naming of Frontier Forests (FF) to Intact Forest Landscapes (IFL) and changed input data for BH_IFL implementation.
- - **scripts** replaced redundant files config.log and config.Rdata with a config.yml
- - **scripts** removed test script "irrig_dep_test" from "start" folder to "extra" folder
+- **58_peatland** realization `v2` renamed to `ipcc2013`; IPCC Tier 1 emission factors in all climate zones (Tiemeyer et al. 2020 optional) and corrected Koeppen mapping.
+- **inputdata** additional data updated to `additional_data_rev4.82.tgz` (peatland emission factors `f58_ipcc_wetland_ef3.cs3`)
 
 ### added
-- **scripts** output/projects/FSEC_dietaryIndicators.R to create output datasets for the FSEC project
-- **scripts** output/projects/FSEC_environmentalPollutants.R to create output datasets of pollutants for the FSEC project
+- **35_natveg** added interface `vm_natforest_conversion` (primary forest reduction plus secondary forest reduction net of its harvest), declared free
+- **scripts/output/extra** `crop_rotations_validation.R` compares base-year croparea and fallow per cluster against the croparea initialisation data.
 
 ### removed
+- **30_croparea** Removed the `simple_apr24` realization, the bioenergy tree (betr) target machinery including the `s30_betr_*` switches, and `i30_rotation_rules`.
 
 ### fixed
-- **inputs** included data for Sudan
-- **18_residues** off realization; missing variable declarations
-- **34_urban** exo_nov21 realization; bugfix in calculation of biodiversity value
-- **50_nr_soil_budget** off realization; missing variable declarations
-- **59_som** static realization; avoid division by zero
-- **62_material** exo_flexreg_apr16 realization; avoid division by zero
-- **80_optimization** nlp_par realization; bugfix i2 in submission loop
-- **scripts** calibration; set NA values to 1
-- **scripts** fixed misleading warning in check_config
+- ...
 ```
 
 Note that the `CHANGELOG` separates all code changes into `changed`, `added`, `removed`, and `fixed`. If you made multiple
@@ -231,7 +221,8 @@ output script.
 ### Commit your changes to your local fork
 
 With my added output script and corresponding update to the `CHANGELOG.md`, I need to commit my changes and push 
-them to my own fork. I first _staged_ the changes (by running `git add *` in the terminal) and now _commit_ them:
+them to my own fork. I first _staged_ the changes (by running `git add CHANGELOG.md scripts/output/projects/FSEC_environmentalPollutants.R`
+in the terminal; adding only the files you changed avoids committing unwanted files) and now _commit_ them:
 
 ![PR_2](../assets/images/tutorials/PR_2_commit.png)
 
@@ -296,35 +287,35 @@ the main repository. One should go through the template thoroughly and address e
 
 #### A breakdown of the PR template
 
-1. **Label your pull request**. The amount of time invested into validating your code changes scales with the 
-risk in merging them. In general, changing input files and the core model are very high risk changes and need special
-attention. Shown in this tutorial however, adding start scripts are a low risk change. Therefore I add the `low risk` 
-label from the label list (by clicking the wrench on on the right).
-1. **Provide additional information based on the PR label**.
-1. **Performance gain/loss**. For medium and high risk changes, one must report the runtime of the new branch. High risk 
-in particular should be compared with a control run of the `magpiemodel:develop` branch. Ideally additions to the code
-should not incur runtime changes. If they do, there must be good reasons for it.
-1. **Added changes to `CHANGELOG.md`**.
-1. **Compilation check**. Make sure that your model compiles successfully. Navigate to your `magpie` directory and within 
-the console run `gams main.gms action=c`.
+If a point does not apply to your PR, check the checkbox anyway and write "non-applicable" next to it.
 
-> A tip: It may be necessary - if you haven't already run the model in your directory - to download the input data from the PIK
-> servers. To do so, run `Rscript start.R` and select `3: download data | just download default.cfg input data`.
+1. **Label your pull request**. The amount of time invested into validating your code changes scales with the
+risk in merging them. Choose one label from the [label list](https://github.com/magpiemodel/magpie/labels):
+   - `low risk`: simple bugfixes (missing files, updated documentation, typos) or changes in start or output scripts.
+   This is the right label for the output script in this tutorial.
+   - `medium risk`: uncritical changes in the model core (e.g. moderate changes in non-default realizations).
+   - `high risk`: critical changes in the model core or default settings (e.g. changing a model default or a core mechanic).
+1. **Self-review your own code**. Perhaps the most important checkbox. Are you certain that your code does what you think it does? In particular:
+   - No hard-coded numbers and cluster/country/region names. MAgPIE is able to run across flexible cluster, country, and
+   region definitions. This flexibility stems from these definitions only entering the model through input parameters as the
+   model is being started. Thus, hard-coding these definitions will lead to erroneous results.
+   - The new code doesn't contain declared but unused parameters or variables.
+   - The [`magpie4`](https://github.com/pik-piam/magpie4) R library, which is used to analyse the model outputs, is updated
+   for any new model output and stays backwards compatible where necessary.
+   - `scenario_config.csv` is updated if you changed `default.cfg`.
+1. **Document your changes**. Add your changes to `CHANGELOG.md`, add in-code documentation comments where relevant,
+describe changes of module interfaces in the module documentation, and run `goxygen::goxygen()` to check that the documentation works.
+1. **Perform test runs**. What you need to run depends on the label:
+   - `low risk`: a compilation check. Run `Rscript start.R` and select `compilation_check`.
+   This also downloads the input data if needed.
+   - `medium risk`: a default run (`Rscript start.R`, select `default`). Check the logs for errors and warnings and fill in the performance section.
+   - `high risk`: the test runs (`Rscript start.R`, select `test_runs`). Check the logs, compare with a default run of the PR target branch,
+   provide comparison plots of the major indicators (land-use, emissions, food prices, land-use intensity) and fill in the performance section.
+1. **Reporting produces no errors and no new warnings**.
+1. **Performance**. For medium and high risk changes, report the runtime of a default run with your changes. Ideally additions
+to the code should not change the runtime. If they do, there must be good reasons for it.
 
-1. **No hard-coded numbers and cluster/country/region names**. MAgPIE is able to run across flexible cluster, country, and 
-region definitions. This flexibility stems from these definitions only entering the model through input parameters as the
-model is being started. Thus, hard-coding these definitions will lead to erronous results.
-1. **The new code doesn't contain declared but unused parameters or variables**.
-1. **Where relevant, In-code comments added including documentation comments**.
-1. **Make sure that the documentation worked for your additions**.
-1. **Changes to the `magpie4` enable postprocessing of any new model output**. `magpie4` is the [R repository](https://github.com/pik-piam/magpie4) which is used to generate analyses from the model output datasets.
-1. **Self-review of my own code**. Perhaps the most important checkbox. Are you certain that your code does what you think it
-does?
-1. **For high risk runs: validation of major model indicators - Land-use, emissions, food prices, Tau**. Screenshots of 
-the Shinyapp at the with regional level for a default run of both your new developments and the current `magpiemodel:develop` 
-branch are appropriate for most changes.
-
-After completing the PR template you should request at least two reviewers from the MAgPIE mainanence team.
+After completing the PR template you need **two approving reviews, at least one of them from RSE**. Request reviewers from the MAgPIE maintenance team.
 
 ---
 
