@@ -3,7 +3,7 @@ layout: tutorial
 title:  Input data preparation (MADRaT)
 shortID: madrat
 image: assets/images/generic/pic14.jpg
-lastUpdated:   2025-22-02
+lastUpdated:   2025-02-22
 model: MADRaT
 modelVersion: 1.0.0
 author: David Meng-Chuen Chen

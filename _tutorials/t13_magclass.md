@@ -3,7 +3,7 @@ layout: tutorial
 title:  Data processing with magclass
 shortID: magclass
 image: assets/images/generic/pic13.jpg
-lastUpdated: 2024-26-03
+lastUpdated: 2024-03-26
 model: magclass
 modelVersion: 6.15.0
 author: jpd

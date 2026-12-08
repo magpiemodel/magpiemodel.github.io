@@ -91,7 +91,7 @@ modules and the `include.gms` file that ensures the inclusion of all modules int
     include statements to the source code
 
 This structure makes it easy to extend the model: new realizations can be added
-by following the same template (more in [this tutorial](/tutorials/t10-changecode)).
+by following the same template (more in [this tutorial](/tutorials/t10_changeCode)).
 
 ### Structure within each realization
 

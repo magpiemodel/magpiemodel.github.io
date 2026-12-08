@@ -6,7 +6,7 @@ image: assets/images/generic/pic07.jpg
 lastUpdated: 2026-06-11
 model: MAgPIE
 modelVersion: 4.14.0
-authors: Abhijeet Mishra, Michael Windisch, Vartika Singh, Michael Crawford
+author: [Abhijeet Mishra, Michael Windisch, Vartika Singh, Michael Crawford]
 level: 3
 requirements:
   - GAMS installed, MAgPIE cloned on local machine

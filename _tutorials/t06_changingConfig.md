@@ -37,7 +37,7 @@ exercises:
                   to only include `\"output_check\"`, i.e. 
                   `cfg$output <- c(\"output_check\")`.\n"
   - task: "Start a MAgPIE run using the updated model settingsfrom exercises 1-3."
-    solution: 1. See tutorial [Starting a MAgPIE run](t06-startscript) on how to start a default MAgPIE 
+    solution: 1. See tutorial [Starting a MAgPIE run](t05_startRun) on how to start a default MAgPIE 
                  run (i.e. a MAgPIE run using the settings as defined in **default.cfg**). 
                
 published: true
@@ -62,7 +62,7 @@ is making one run at a time but more often than not, users may have to
 work with a combination of different settings for the model. 
 Therefore, in most cases start scripts are used, that automatically 
 update MAgPIE settings before starting a model run. You will learn how to
-[write your own start script](t06-startscript) in the next tutorial.
+[write your own start script](t07_startScript) in the next tutorial.
 
 ## The MAgPIE config file
 
@@ -169,13 +169,13 @@ the respective setting.
 ## Updating MAgPIE settings
 
 Starting the MAgPIE model using the default start script as done in
-the [previous tutorial](t04-start-run) will run the model using
+the [previous tutorial](t05_startRun) will run the model using
 the settings defined in the **default.cfg** file.
 
 As suggested by the file name, in general all settings in the config 
 file are set to default values. Typically, the **default.cfg** file is
 not directly edited, but settings are changed using a start script, which
-will be explained in the [next tutorial](t06-startscript). 
+will be explained in the [next tutorial](t07_startScript). 
 However, one can also update the MAgPIE config file by hand to start a
 specific MAgPIE run.
 
