@@ -3,9 +3,9 @@ layout: tutorial
 title:  Creating a start script
 shortID: startScript
 image: assets/images/generic/pic07.jpg
-lastUpdated: 2026-06-11
+lastUpdated: 2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author: [Abhijeet Mishra, Michael Windisch, Vartika Singh, Michael Crawford]
 level: 3
 requirements:
@@ -25,7 +25,7 @@ MAgPIE needs a configuration file to parameterize the model scenario before star
 
 This tutorial introduces the "default" start script and then builds a few simple extensions to it, modifying several parameters by hand. It then introduces the configuration table for when you need preset configurations (e.g. SSPs).
 
-Before writing our own start script, it's important to know the necessary components of one. In the last section of Tutorial 4, the final exercise is to start a "Default" model run. For this, we first opened a terminal within the base directory of the MAgPIE clone, running the following command:
+Before writing our own start script, it's important to know the necessary components of one. In the last section of Tutorial 5 ([Starting a MAgPIE run](t05_startRun)), the final exercise is to start a "Default" model run. For this, we first opened a terminal within the base directory of the MAgPIE clone, running the following command:
 
 ```bash
 Rscript start.R
@@ -364,7 +364,7 @@ Finally, it's also possible to create your own custom scenario configuration tab
 cfg <- setScenario(cfg, myNewScenarioFlag, scenario_config = "config/projects/myNewScenarioConfigurationTable.csv")
 ```
 
-This is out of the scope of this tutorial, but can be seen throughout the scripts stored in `start/projects`.
+This is out of the scope of this tutorial, but can be seen throughout the scripts stored in `scripts/start/projects`.
 
 # Exercise
 

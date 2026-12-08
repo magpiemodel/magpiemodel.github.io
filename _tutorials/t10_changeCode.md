@@ -3,14 +3,14 @@ layout: tutorial
 title:  Creating a new realization
 shortID: changeCode
 image: assets/images/generic/pic10.jpg
-lastUpdated:   2026-06-05
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author: Florian Humpenöder
 level: 4
 requirements:
   - A GitHub Codespace for MAgPIE — GAMS, R (with the `gms` and `magpie4` packages) and a MAgPIE checkout are pre-installed
-  - The MAgPIE default input data — download it once via `Rscript start.R` -> "download data" (skip this if it is still present from a previous session)
+  - The MAgPIE default input data — download it once via `Rscript start.R` -> `download_data` (skip this if it is still present from a previous session)
 lessonsContent:
   - adding a new module realization
   - changing the MAgPIE GAMS code

@@ -3,9 +3,9 @@ layout: tutorial
 title:  Input data repositories & Patches
 shortID: changeInput
 image: assets/images/generic/pic12.jpg
-lastUpdated:   2026-06-11
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author:
   - Miodrag Stevanović
 level: 4
@@ -34,11 +34,11 @@ usually at the beginning of the settings. Currently, the input data is
 set as:
 
 ``` r
-cfg$input <- c(regional    = "rev4.131_h12_magpie.tgz",
-               cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
-               validation  = "rev4.131_h12_92e02314_validation.tgz",
-               additional  = "additional_data_rev4.65.tgz",
-               calibration = "calibration_H12_FAO_01Apr26.tgz")
+cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
+               cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
+               validation  = "rev4.137_h12_92e02314_validation.tgz",
+               additional  = "additional_data_rev4.78.tgz",
+               calibration = "calibration_H12_FAO_30Sep26.tgz")
 ```
 
 Once specified in the configuration as the input data, the data is
@@ -51,15 +51,15 @@ contain the following types of data:
 
   - Cellular input data (e.g. land area, crop yields, water
     requirements, carbon density):
-      - `cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz"`
+      - `cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz"`
   - Regional input and validation data (e.g. food demand):
-      - `regional    = "rev4.131_h12_magpie.tgz"`
-      - `validation  = "rev4.131_h12_92e02314_validation.tgz"`
+      - `regional    = "rev4.137_h12_magpie.tgz"`
+      - `validation  = "rev4.137_h12_92e02314_validation.tgz"`
   - Calibration data:
-      - `calibration = "calibration_H12_FAO_01Apr26.tgz"`
+      - `calibration = "calibration_H12_FAO_30Sep26.tgz"`
   - Global and other input data (e.g. conversion factors, national
     policies):
-      - `additional  = "additional_data_rev4.65.tgz"`
+      - `additional  = "additional_data_rev4.78.tgz"`
 
 ## Patch input data
 
@@ -156,21 +156,21 @@ the input data and the existing patch file that replaces the existing
 input data. For this, edit the `config/default.cfg` file from:
 
 ``` r
-cfg$input <- c(regional    = "rev4.131_h12_magpie.tgz",
-               cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
-               validation  = "rev4.131_h12_92e02314_validation.tgz",
-               additional  = "additional_data_rev4.65.tgz",
-               calibration = "calibration_H12_FAO_01Apr26.tgz")
+cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
+               cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
+               validation  = "rev4.137_h12_92e02314_validation.tgz",
+               additional  = "additional_data_rev4.78.tgz",
+               calibration = "calibration_H12_FAO_30Sep26.tgz")
 ```
 
 to:
 
 ``` r
-cfg$input <- c(regional    = "rev4.131_h12_magpie.tgz",
-               cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
-               validation  = "rev4.131_h12_92e02314_validation.tgz",
-               additional  = "additional_data_rev4.65.tgz",
-               calibration = "calibration_H12_FAO_01Apr26.tgz",
+cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
+               cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
+               validation  = "rev4.137_h12_92e02314_validation.tgz",
+               additional  = "additional_data_rev4.78.tgz",
+               calibration = "calibration_H12_FAO_30Sep26.tgz",
                patch       = "patch_ndc_usa.tgz")
 ```
 
@@ -206,8 +206,7 @@ cfg$repositories <- append(list("https://rse.pik-potsdam.de/data/magpie/public"=
                            getOption("magpie_repos"))
 ```
 
-With this setup, the download script (`Rscript start.R -> 3 Download
-data`) will first look into the public repo and secondly into your local
+With this setup, the download script (`Rscript start.R` -> `download_data`) will first look into the public repo and secondly into your local
 repo for downloading the files specified in `cfg$input`.
 
 ## Exercises
@@ -222,7 +221,7 @@ should instead introduce them to the loaded cfg object. Add it as
 Solution:
 
 ``` r
-# |  (C) 2008-2020 Potsdam Institute for Climate Impact Research (PIK)
+# |  (C) 2008-2025 Potsdam Institute for Climate Impact Research (PIK)
 # |  authors, and contributors see CITATION.cff file. This file is part
 # |  of MAgPIE and licensed under AGPL-3.0-or-later. Under Section 7 of
 # |  AGPL-3.0, you are granted additional permissions described in the
@@ -253,11 +252,11 @@ start_run(cfg, codeCheck=FALSE)
 
 cfg$title <- "SSP2_NDC_USA"
 cfg <- gms::setScenario(cfg, c("SSP2","NDC"))
-cfg$input <- c(regional    = "rev4.131_h12_magpie.tgz",
-               cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
-               validation  = "rev4.131_h12_92e02314_validation.tgz",
-               additional  = "additional_data_rev4.65.tgz",
-               calibration = "calibration_H12_FAO_01Apr26.tgz",
+cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
+               cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
+               validation  = "rev4.137_h12_92e02314_validation.tgz",
+               additional  = "additional_data_rev4.78.tgz",
+               calibration = "calibration_H12_FAO_30Sep26.tgz",
                patch       = "patch_ndc_usa.tgz")
 start_run(cfg, codeCheck=FALSE)
 ```
@@ -397,11 +396,11 @@ start_run(cfg, codeCheck=FALSE)
 cfg$title <- "SSP2_NDC_tc_custom"
 cfg <- gms::setScenario(cfg, c("SSP2","NDC"))
 cfg$gms$c13_tccost <- "custom"
-cfg$input <- c(regional    = "rev4.131_h12_magpie.tgz",
-               cellular    = "rev4.131_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
-               validation  = "rev4.131_h12_92e02314_validation.tgz",
-               additional  = "additional_data_rev4.65.tgz",
-               calibration = "calibration_H12_FAO_01Apr26.tgz",
+cfg$input <- c(regional    = "rev4.137_h12_magpie.tgz",
+               cellular    = "rev4.137_h12_1b5c3817_cellularmagpie_c200_MRI-ESM2-0-ssp245_lpjml-8e6c5eb1.tgz",
+               validation  = "rev4.137_h12_92e02314_validation.tgz",
+               additional  = "additional_data_rev4.78.tgz",
+               calibration = "calibration_H12_FAO_30Sep26.tgz",
                patch       = "patch_tc_custom.tgz")
 start_run(cfg, codeCheck=FALSE)
 ```

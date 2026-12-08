@@ -3,9 +3,9 @@ layout: tutorial
 title:  GAMS code, modules & realizations
 image: assets/images/generic/pic02.jpg
 shortID: gams
-lastUpdated:   2026-06-12
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author:
   - kk
   - fb
@@ -36,7 +36,7 @@ with other modules. This reflects the idea that every module represents
 a separate part of the model that could be represented in a simple or more
 sophisticated manner without relying on other modules. A complete description
 of module interdependencies is available in the
-[model documentation](https://rse.pik-potsdam.de/doc/magpie/4.14.0/).
+[model documentation](https://rse.pik-potsdam.de/doc/magpie/4.14.2/).
 
 Below, we briefly highlight the ‘main line’ of module interdependence:
 
@@ -86,9 +86,8 @@ modules and the `include.gms` file that ensures the inclusion of all modules int
   - `realization` folders containing the source code of each realization
   - The `module.gms` file with the module description and listing of all
     realizations
-  - A `[realization_name].gms` file for each realization, located within the
-    corresponding realization folder, containing the realization description and
-    include statements to the source code
+  - A `realization.gms` file in each realization folder, containing the
+    realization description and include statements to the source code
 
 This structure makes it easy to extend the model: new realizations can be added
 by following the same template (more in [this tutorial](/tutorials/t10_changeCode)).
