@@ -297,9 +297,6 @@ run is finished:
 All available output R scripts can be found in the MAgPIE model folder 
 under **scripts/output**.
 
-Results of a MAgPIE run can be viewed interactively using the `shinyresults` library 
-(see [Regional Output Analysis](t08_regionalOutputAnalysis)).
-
 To change which output scripts should or should not be run, you can simply add or 
 remove the corresponding script name to the setting, e.g.
 
