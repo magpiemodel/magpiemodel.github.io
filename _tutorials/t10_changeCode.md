@@ -232,7 +232,7 @@ land(gdx,level="reg",types="urban")
 Global urban land now grows with population (your exact numbers may differ slightly
 with the input data version):
 
-```
+```txt
 y1995 y2010 y2025
    48    55    60
 ```

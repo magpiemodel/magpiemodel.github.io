@@ -92,13 +92,13 @@ Inside the MAgPIE folder, renv installs goxygen for you (see below). To get the 
 recent version of the package outside of MAgPIE, you should make sure
 to have the pik-piam CRAN repository in your repository list of your R profile:
 
-```
+```r
 options(repos = c(CRAN = "@CRAN@", pikpiam = "https://rse.pik-potsdam.de/r/packages"))
 ```
 
 After that you can install it in R via
 
-```
+```r
 install.packages("goxygen")
 ```
 
@@ -114,7 +114,7 @@ of the model, open R in the command line, load the `goxygen` package
 and run the extraction function
 `goxygen()`:
 
-```
+```r
 library(goxygen)
 goxygen()
 ```

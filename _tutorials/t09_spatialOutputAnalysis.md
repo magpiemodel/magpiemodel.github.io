@@ -6,7 +6,7 @@ image: assets/images/generic/pic09.jpg
 lastUpdated:   2026-12-08
 model: MAgPIE
 modelVersion: 4.14.2
-author: pvj
+author: pj
 level: 3
 requirements:
   - Local copy of the MAgPIE model (<https://github.com/magpiemodel/magpie>)

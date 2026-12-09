@@ -273,7 +273,7 @@ start_run(cfg, codeCheck=FALSE)
 The technological change (TC) cost in MAgPIE is computed as a power function of land
 use intensity (tau):
 
-```
+```txt
 v13_cost_tc = pc13_land × i13_tc_factor × v13_tau_core ^ i13_tc_exponent × (1 + pm_interest)^15
 ```
 
