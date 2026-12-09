@@ -3,9 +3,9 @@ layout: tutorial
 title: Model documentation (goxygen)
 image: assets/images/generic/pic03.jpg
 shortID: goxygen
-lastUpdated: 2026-06-15
+lastUpdated: 2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author:
   - jpd
   - fb
@@ -14,7 +14,7 @@ level: 2
 requirements:
   - local copy of the MAgPIE model (<https://github.com/magpiemodel/magpie>)
   - R installed (<https://www.r-project.org/>)
-  - Libraries `pandoc` and `pandoc-citeproc` installed (<https://pandoc.org>)
+  - pandoc installed (<https://pandoc.org>)
 lessonsContent:
   - Explanation of in-code documentation
   - goxygen installation guide (for documentation compilation)
@@ -26,18 +26,18 @@ exercises:
                2. run `goxygen::goxygen()`\n
                3. The documentation can now be found in the \"doc\" sub-folder
                   of the model"
-  - task: Check the number of interfaces and interactions of the yields module in MAgPIE 4.14.0
-    solution: "1. Open the model documentation for MAgPIE 4.14.0 ([here](https://rse.pik-potsdam.de/doc/magpie/4.14.0))\n
-               2. Find the yield module ([14. Yields](https://rse.pik-potsdam.de/doc/magpie/4.14.0/14_yields.htm))\n
-               3. Count the number of [inputs](https://rse.pik-potsdam.de/doc/magpie/4.14.0/14_yields.htm#input) and
-               [outputs](https://rse.pik-potsdam.de/doc/magpie/4.14.0/14_yields.htm#output) to the model\n
-               4. Check the links to other modules in the [interface plot](https://rse.pik-potsdam.de/doc/magpie/4.14.0/14_yields.htm#interfaces)\n\n
+  - task: Check the number of interfaces and interactions of the yields module in MAgPIE 4.14.2
+    solution: "1. Open the model documentation for MAgPIE 4.14.2 ([here](https://rse.pik-potsdam.de/doc/magpie/4.14.2))\n
+               2. Find the yield module ([14. Yields](https://rse.pik-potsdam.de/doc/magpie/4.14.2/14_yields.htm))\n
+               3. Count the number of [inputs](https://rse.pik-potsdam.de/doc/magpie/4.14.2/14_yields.htm#input) and
+               [outputs](https://rse.pik-potsdam.de/doc/magpie/4.14.2/14_yields.htm#output) to the model\n
+               4. Check the links to other modules in the [interface plot](https://rse.pik-potsdam.de/doc/magpie/4.14.2/14_yields.htm#interfaces)\n\n
                **Answer:** \n
-               * **12 input** and **3 output** interfaces\n
+               * **16 input** and **7 output** interfaces\n
                * **11 modules** exchange information with the yields module"
   - task: Change the land module to "Water" and add yourself as author
     solution: "1. go to your local MAgPIE copy and navigate to the land module @ `modules/10_land`\n
-               2. open `modules.gms` in an editor\n
+               2. open `module.gms` in an editor\n
                3. Replace `Land` after `@title` with `Water`\n
                4. Add your name in the line starting with `@authors`\n
                5. run `goxygen::goxygen()` from the main folder of the model"
@@ -88,21 +88,22 @@ how it can be used.
 MAgPIE uses the [goxygen] R package, which is based on the concept of the
 [doxygen](https://www.doxygen.nl) package applied to GAMS code.
 
-To get the most recent version of the package you should make sure
-to have the PIK-CRAN repository in your repository list of your R profile:
+Inside the MAgPIE folder, renv installs goxygen for you (see below). To get the most
+recent version of the package outside of MAgPIE, you should make sure
+to have the pik-piam CRAN repository in your repository list of your R profile:
 
-```
-options(repos = c(CRAN = "@CRAN@", pik = "https://rse.pik-potsdam.de/r/packages"))
+```r
+options(repos = c(CRAN = "@CRAN@", pikpiam = "https://rse.pik-potsdam.de/r/packages"))
 ```
 
 After that you can install it in R via
 
-```
+```r
 install.packages("goxygen")
 ```
 
-To use [goxygen] you have to make sure that `pandoc` as well as `pandoc-citeproc`
-are installed on your system. Installation instructions for pandoc can be found
+To use [goxygen] you have to make sure that `pandoc` is installed on your system.
+Installation instructions for pandoc can be found
 at <https://pandoc.org/>.
 
 For a documentation in PDF you additionally need to make sure to have
@@ -113,26 +114,26 @@ of the model, open R in the command line, load the `goxygen` package
 and run the extraction function
 `goxygen()`:
 
-```
+```r
 library(goxygen)
 goxygen()
 ```
 
 Note that if you do this for the first time, you'll need to wait a few minutes
 for renv to set up the package environment. The goxygen package should show up in the list of installed packages there.
-More details on renv will follow in tutorial [Managing renv](https://magpiemodel.github.io/tutorials/t04-renv).
+More details on renv will follow in tutorial [Managing renv](/tutorials/t04_renv).
 
 By default the function will create a folder `doc` in which the documentation
 in markdown, HTML and PDF format will be stored.
 
 ## Documentation Structure
-The model documentation for MAgPIE [4.13.0](https://github.com/magpiemodel/magpie)
-can be found [here](https://rse.pik-potsdam.de/doc/magpie/4.13.0/).
+The model documentation for MAgPIE [4.14.2](https://github.com/magpiemodel/magpie/tree/v4.14.2)
+can be found [here](https://rse.pik-potsdam.de/doc/magpie/4.14.2/).
 Links to the model documentations of other versions can usually be found in the
 `README.md` of the corresponding model version.
 Besides the overview page, which gives a general introduction to the model, the
 documentation is structured by modules, which are each documented on a
-separated HTML page (see for instance the [TC module](https://rse.pik-potsdam.de/doc/magpie/4.13.0/13_tc.htm)).
+separated HTML page (see for instance the [TC module](https://rse.pik-potsdam.de/doc/magpie/4.14.2/13_tc.htm)).
 Each module page starts with a brief introduction of the module, which we call
 `module contract`. This part explains the purpose of the module, what kind of
 information it computes and what kind of information it requires in order to do so

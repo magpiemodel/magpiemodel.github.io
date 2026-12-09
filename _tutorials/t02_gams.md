@@ -3,9 +3,9 @@ layout: tutorial
 title:  GAMS code, modules & realizations
 image: assets/images/generic/pic02.jpg
 shortID: gams
-lastUpdated:   2026-06-12
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author:
   - kk
   - fb
@@ -36,7 +36,7 @@ with other modules. This reflects the idea that every module represents
 a separate part of the model that could be represented in a simple or more
 sophisticated manner without relying on other modules. A complete description
 of module interdependencies is available in the
-[model documentation](https://rse.pik-potsdam.de/doc/magpie/4.14.0/).
+[model documentation](https://rse.pik-potsdam.de/doc/magpie/4.14.2/).
 
 Below, we briefly highlight the ‘main line’ of module interdependence:
 
@@ -78,20 +78,34 @@ settings, defined in `default.cfg` or specified in the run start scripts.
 
 When you open the `modules` folder, you see a long list of the individual
 modules and the `include.gms` file that ensures the inclusion of all modules into the
-`full.gms`. All modules are built similarly and follow the same structure:
+`full.gms`. All modules are built similarly and follow the same structure. As an example,
+this is the technological change module (`13_tc`):
 
-![structure of any module](../assets/images/tutorials/module_struc.png)
+``` bash
+modules/13_tc/                  <- one module
+├── input/                      <- shared input files for all realizations
+│   └── files                   <- list of the input files needed here
+├── endo_jan22/                 <- realization 1
+│   ├── realization.gms
+│   ├── declarations.gms
+│   ├── equations.gms
+│   └── ...
+├── exo/                        <- realization 2
+│   ├── realization.gms
+│   ├── declarations.gms
+│   └── ...
+└── module.gms                  <- module description, list of realizations
+```
 
   - An `input` folder with shared input files used by all realizations
   - `realization` folders containing the source code of each realization
   - The `module.gms` file with the module description and listing of all
     realizations
-  - A `[realization_name].gms` file for each realization, located within the
-    corresponding realization folder, containing the realization description and
-    include statements to the source code
+  - A `realization.gms` file in each realization folder, containing the
+    realization description and include statements to the source code
 
 This structure makes it easy to extend the model: new realizations can be added
-by following the same template (more in [this tutorial](/tutorials/t10-changecode)).
+by following the same template (more in [this tutorial](/tutorials/t10_changeCode)).
 
 ### Structure within each realization
 

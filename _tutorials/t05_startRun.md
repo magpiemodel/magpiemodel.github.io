@@ -3,9 +3,9 @@ layout: tutorial
 title:  Starting a MAgPIE run
 shortID: start
 image: assets/images/generic/pic05.jpg
-lastUpdated: 2025-06-13
+lastUpdated: 2026-12-08
 model: MAgPIE
-modelVersion: 4.10.1
+modelVersion: 4.14.2
 author:
   - emb
   - kk
@@ -49,22 +49,22 @@ looking as follows:
 ``` bash
 
 Main selection of MAgPIE start scripts
- ----------------------------------------------
- -> Scripts in this selection are actively   <-
- ->     managed and work out of the box      <-
- ----------------------------------------------
+ ---------------------------------------------------------------------
+ -> Scripts in this selection are actively managed and work out of  <-
+ ->                             the box                             <-
+ ---------------------------------------------------------------------
  1:           default | start run with default.cfg settings
  2:        check code | Checking code for consistency issues
  3:     download data | just download default.cfg input data
- 4:         test runs | test routine to run for new pull requests
+ 4:         test runs | Test routine for standardized test runs
  5:          forestry | start run with Forestry (Endogenous)
  6: compilation check | download input and compile main.gms
 
 Alternatively, choose a start script from another selection:
- 5:         extra | Additional MAgPIE start scripts
- 6:      projects | Project-specific MAgPIE start scripts
- 7:    deprecated | Deprecated scripts
-Choose a start script:
+ 7:             extra | Additional MAgPIE start scripts
+ 8:          projects | Project-specific MAgPIE start scripts
+ 9:        deprecated | Deprecated scripts
+Choose a start script or folder:
 ```
 
 To run a **single model run with settings as stated in default.cfg** you
@@ -90,10 +90,10 @@ To run a the code within your terminal you choose **`Direct execution`**
 
   - **`check code`** will execute a test script within R, that checks
     consistence of the code.
-  - **`download data only`** will just execute a script that will only
+  - **`download data`** will just execute a script that will only
     download data.
-  - **`test runs`** will execute the necessary test runs before a pull
-    request is done GitHub.
+  - **`test runs`** will execute the standardized test runs that are needed
+    before a high risk pull request on GitHub.
   - **`forestry`** starts a MagPIE run with the forestry calculations made endogenously with "SSP2" and "NPI" settings.
   - **`compilation check`** downloads inputs and compiles the main.gms (nice option to check if MAgPIE is good to go)
 
@@ -103,10 +103,11 @@ scripts:
 
   - **`extra`** These contains currently used scripts that might require
     some manual adjustments before they are executed. Here you will also
-    find the **`recalibrate`** script which will recalculate the yield
-    calibration factors. Recalibration will only be necessary if the
-    input files change. Nevertheless, the default script will
-    automatically run recalibration if the inputs change.
+    find the **`recalibrate default`** script (and variants of it) which will
+    recalculate the yield calibration factors. Yield recalibration is only
+    necessary if the input files change, and it is switched off by default
+    (`cfg$recalibrate <- FALSE`). The land conversion cost calibration, in
+    contrast, runs automatically if needed (`cfg$recalibrate_landconversion_cost <- "ifneeded"`).
 
   - **`projects`** This folder contains scripts commonly used on ongoing
     projects where the MAgPIE team takes part, and refer to specific run
@@ -126,8 +127,8 @@ Additional remarks:
     The output will be written into \[run\_title\].log
   - **`Debug mode`** is similar to normal **`Direct execution`**.
   - If you run the code on a high performance cluster handling jobs with
-    `SLURM`, you maybe also get a 4. and 5. option for job execution.
-    **\``SLURM [priority/standby]`** will handle job submission to hpc.
+    `SLURM`, you also get further options for job execution.
+    **`SLURM [priority/standby/medium]`** will handle job submission to hpc.
     This is customize to PIK-cluster settings and may lead to problems
     on other hpc.
 
@@ -143,15 +144,16 @@ includes the following steps:
 
 | step                               | tasks:                                                                                                                  | embedded in:                                              |
 | :--------------------------------- | :---------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------- |
-| 1\. renv download and/or update                 | download necessary R packages and creates the .../XX_renv.lock file                                                                 | scripts/start\_functions.R|
+| 1\. renv update check             | check for R package updates and package requirements                                                                    | start.R (`piamenv`)                                       |
 | 2\. job submission                 | load chosen start script, apply chosen submission type                                                                  | start.R                                                   |
-| 3\. configurate run and lock model folder | apply settings on config and creates `.lock` file to stop co-execution                                                                              | scripts/start\_functions.R                                |
-| 4\. input data                     | check whether data download is nessessary, download data                                                                | scripts/start\_functions.R (`gms::download_distribute()`) |
-| 5\. code check | run `gms::settingsCheck()` to check code for consistency                            | scripts/start\_function.R                                 |
+| 3\. lock model folder and configurate run | create `.lock` file to stop co-execution, apply and check settings, create the run folder with its own renv (`_renv.lock`) | scripts/start\_functions.R                                |
+| 4\. settings check                 | run `gms::settingsCheck()` to check the settings for consistency                                                        | scripts/start\_functions.R                                |
+| 5\. input data                     | check whether data download is nessessary, download data                                                                | scripts/start\_functions.R (`download_and_update()`)      |
 | 6\. npi/ndc calculation            | calculate for specific cluster and regional settings the representation of land based npi/ndc policies within the model | scripts/npi\_ndc/start\_npi\_ndc.R                        |
-| 7\. land conversion costs calibration | calculates a regional land conversion calibration factor based on a pre run of magpie to be inline with FAO cropland area data       | scripts/calibration/landconversion\_cost.R                         |
-| 8\. gams code submission           | execute gams command to final run the gams model, start post-processing after run finished                              | scripts/run\_submit/submit.R                              |
-| \- unlock model folder -           | delete `.lock` file, be ready for next call of start script                                                           | scripts/start\_functions.R                                |
+| 7\. code check                     | run `gms::codeCheck()` to check the code for consistency (skipped with `codeCheck = FALSE`)                             | scripts/start\_functions.R                                |
+| 8\. calibration                    | yield calibration (only if `cfg$recalibrate` is set) and land conversion cost calibration (if needed) to be in line with FAO cropland and pasture data | scripts/calibration/                                      |
+| \- unlock model folder -           | delete `.lock` file after the run folder is ready, so the next run can be started                                       | scripts/start\_functions.R                                |
+| 9\. gams code submission           | execute gams command to final run the gams model, start post-processing after run finished                              | scripts/run\_submit/submit.R                              |
 
 Several of these steps will generate terminal output.
 
@@ -186,16 +188,15 @@ created, the following postprocessing steps are executed:
 
 | step                                  | tasks:                                                          | embedded in:                              |
 | :------------------------------------ | :-------------------------------------------------------------- | :---------------------------------------- |
-| 1\. Submit run statistics             | Submit run statistics repository                                | scripts/run\_submit/submit.R              |
-| 2\. Execute configured output scripts | Run output.R in postprocessing mode                             | output.R                                  |
-| 2.1. rds report                       | Create rds report with magpie4 library                          | scripts/output/rds\_report.R              |
-| 2.2. validation                       | Create based on report-functions (magpie4) a validation.pdf     | scripts/output/validation.R               |
-| 2.3. disaggregation                   | Disaggregate land use pattern to 0.5° grid, generate spam-files | scripts/output/extra/disaggregation.R     |
-|                                       |                                                                 |                                           |
-| 2.4. (others)                         | Several other scripts                                           | scripts/output/\[single/comparison\]/\*.R |
+| 1\. Save run statistics               | Save run statistics (and submit them if configured)             | scripts/run\_submit/submit.R              |
+| 2\. Execute configured output scripts | Run output.R for the scripts in `cfg$output`                    | output.R                                  |
+| 2.1. output check                     | Check the output for known problems                             | scripts/output/output\_check.R            |
+| 2.2. disaggregation                   | Disaggregate land use pattern to 0.5° grid                      | scripts/output/extra/disaggregation.R     |
+| 2.3. rds report                       | Create rds and mif report with magpie4 library                  | scripts/output/rds\_report.R              |
+| 2.4. (others)                         | Further scripts if added to `cfg$output`                        | scripts/output/\*.R                       |
 
 Several of these steps will generate terminal output. More information
-in tutorial `5_AnalysingModelOutputs.Rmd`.
+in the tutorial [Regional output analysis](t08_regionalOutputAnalysis).
 
 # First ideas for troubleshooting
 
@@ -204,7 +205,7 @@ Here we list some troubles and where to find them:
 | step     |                                                                  | possible issues:                                                             |
 | :------- | :--------------------------------------------------------------- | :--------------------------------------------------------------------------- |
 | pre1.    | job submission                                                   | General R issues (missing PATH variables), lacking permissions to write in the folders                                    |
-|          | \- lock model folder -                                           | `.lock` folder not deleted after termination of a run                        |
+|          | \- lock model folder -                                           | `.lock` file not deleted after termination of a run                          |
 | pre2.    | configurate run and code check                                   | missing libraries, failed code check (after change in the code)              |
 | pre3.    | input data                                                       | no internet connection, input data not available (check spelling), missing permissions to download from repositories            |
 | pre4.    | npi/ndc calculation                                              |                                                                              |
@@ -216,12 +217,12 @@ Here we list some troubles and where to find them:
 | gams2.1. | solve food demand model                                          | Infeasibilties                                                               |
 | gams2.2. | solve magpie model                                               | Infeasibilties                                                               |
 | gams2.3. | iterate food demand and magpie model till convergence is reached |                                                                              |
-| post1.   | Submit run statistics                                            | No access to repository (not critical)                                       |
+| post1.   | Save run statistics                                              | No access to repository (not critical)                                       |
 | post2.   | Execute configured output scripts                                |                                                                              |
-| post2.1. | rds report                                                       | missing libraries (specially gdx2, gdxrrw, magpie4)                           |
-| post2.2. | validation                                                       | latexrelated r-extension are not working or missing                          |
-| post2.3. | disaggregation                                                   |                                                                              |
-| post2.4. | (others)                                                         | r extension are missing (e.g. ncdf)                                          |
+| post2.1. | output check                                                     |                                                                              |
+| post2.2. | disaggregation                                                   |                                                                              |
+| post2.3. | rds report                                                       | missing libraries (specially gdx2, gdxrrw, magpie4)                           |
+| post2.4. | (others)                                                         | missing R packages (e.g. ncdf4)                                               |
 
 > **Exercise**: If your run fails, try to find out with the help of
 > terminal output and `full.lst`, `full.log`, what went wrong.
@@ -231,7 +232,7 @@ Here we list some troubles and where to find them:
   - The model can be stopped with `Crtl` + `C`.
   - If you run it in `background mode` you have to kill the job over the
     Task Manager or process handler (linux: `top`).
-  - Make sure that you delete the `.lock` folder, if it was not deleted
+  - Make sure that you delete the `.lock` file, if it was not deleted
     automatically to unlock the model after a termination of a run.
 
 > **Exercise**: Stop the magpie run with `Crtl` + `C`.

@@ -74,7 +74,7 @@ data:
     status: active
   - firstName: Pascal
     lastName: Sauer
-    id: ma
+    id: ps
     image: assets/images/team/sauer.jpeg
     url: https://www.pik-potsdam.de/members/pascalfu
     affiliation: pik

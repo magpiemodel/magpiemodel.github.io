@@ -3,9 +3,9 @@ layout: tutorial
 title:  Git & the GitHub repository
 image: assets/images/generic/pic01.jpg
 shortID: git
-lastUpdated:   2022-03-06
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.4.0
+modelVersion: 4.14.2
 author: kk
 level: 1
 requirements:
@@ -27,14 +27,14 @@ exercises:
     solution: "1. Visit your own fork under <https://github.com/<your_github_account>/magpie> or\n
                   find 'magpie' on your github account page.\n
                2. Under 'Code' you find links for cloning the code via ssh or https \n
-                  (note that, if yu want to use ssh, you need to store a ssh-key \n
+                  (note that, if you want to use ssh, you need to store a ssh-key \n
                    on your github account). Copy a link.\n
                3. Clone the repo e.g. via command line with ``git clone <copied_link>``.\n
-               4. Change dir into your freshy created repo and \n
+               4. Change dir into your freshly created repo and \n
                   type ``git status``to check if it worked."
   - task: "Check, if there is anything to merge from the upstream repository into your fork.\n 
            If so, merge it into your fork."
-    solution: "1. You can use the simple way: Click 'fetch upstream' on the github page or\n
+    solution: "1. You can use the simple way: Click 'Sync fork' on the github page of your fork or\n
                   use the command line to update your local repo (see following instructions).\n
                2. Add magpiemodel remote via ``git remote add magpie git@github.com:magpiemodel/magpie.git``.\n
                3. Fetch changes via ``git fetch magpie``.\n
@@ -87,7 +87,7 @@ ssh-key and use ssh to connect to GitHub.
 > machine.
 
 To keep your fork up-to-date with the upstream repository you can use
-the GitHub interface. Via `Fetch upstream` you are able to check if the
+the GitHub interface. Via `Sync fork` you are able to check if the
 upstream is some commits ahead and, if so, merge this new changes into
 your fork. If you feel familiar with git, you also can do this merging
 procedure by adding both your fork and the upstream repository as so
@@ -126,7 +126,7 @@ branches and their relationships.
 When you start making your first changes to the code at your local copy,
 we strongly recommend to do a tutorial to get familiar with the basic
 commands in git. You can also have a look on ‘git cheat sheets’ like
-<https://about.gitlab.com/images/press/git-cheat-sheet.pdf>.
+<https://handbook.gitlab.com/pdfs/press/git-cheat-sheet.pdf>.
 
 Here we just want to draw your attention to: - the branching workflow,
 we kindly ask you to use and - the various working areas of the git
@@ -153,5 +153,5 @@ steps:
 
   - <https://education.github.com/git-cheat-sheet-education.pdf>
   - <https://git-scm.com/book/en/v2>
-  - <https://guides.github.com/activities/hello-world/>
+  - <https://docs.github.com/en/get-started/using-github/hello-world>
   - <https://www.youtube.com/playlist?list=PLg7s6cbtAD15G8lNyoaYDuKZSKyJrgwB->

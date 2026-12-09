@@ -3,9 +3,9 @@ layout: tutorial
 title:  Data processing with magclass
 shortID: magclass
 image: assets/images/generic/pic13.jpg
-lastUpdated: 2024-26-03
+lastUpdated: 2026-12-09
 model: magclass
-modelVersion: 6.15.0
+modelVersion: 7.7.1
 author: jpd
 level: 3
 requirements:
@@ -70,7 +70,7 @@ vignette("magclass")
 
 All vignettes are also hosted on the internet:
 
-* [**magclass concept**](https://pik-piam.r-universe.dev/magclass/doc/magclass-concept.html): Explaining the general concept behing magclass objects in comparison to arrays and data frames
+* [**magclass concept**](https://pik-piam.r-universe.dev/magclass/doc/magclass-concept.html): Explaining the general concept behind magclass objects in comparison to arrays and data frames
 * [**magclass main tutorial**](https://pik-piam.r-universe.dev/magclass/doc/magclass.html): Central tutorial explaining the basics how to use magclass
 * [**magclass 6**](https://pik-piam.r-universe.dev/magclass/doc/magclass6.html): Tutorial about some important changes which came with the complete rewrite of the package in version 6. 
 * [**magclass object expansion**](https://pik-piam.r-universe.dev/magclass/doc/magclass-expansion.html): more specific tutorial going into the details of object expansion and set matching.

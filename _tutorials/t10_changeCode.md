@@ -3,14 +3,14 @@ layout: tutorial
 title:  Creating a new realization
 shortID: changeCode
 image: assets/images/generic/pic10.jpg
-lastUpdated:   2026-06-05
+lastUpdated:   2026-12-08
 model: MAgPIE
-modelVersion: 4.14.0
+modelVersion: 4.14.2
 author: Florian Humpenöder
 level: 4
 requirements:
   - A GitHub Codespace for MAgPIE — GAMS, R (with the `gms` and `magpie4` packages) and a MAgPIE checkout are pre-installed
-  - The MAgPIE default input data — download it once via `Rscript start.R` -> "download data" (skip this if it is still present from a previous session)
+  - The MAgPIE default input data — download it once via `Rscript start.R` -> `download data` (skip this if it is still present from a previous session)
 lessonsContent:
   - adding a new module realization
   - changing the MAgPIE GAMS code
@@ -232,7 +232,7 @@ land(gdx,level="reg",types="urban")
 Global urban land now grows with population (your exact numbers may differ slightly
 with the input data version):
 
-```
+```txt
 y1995 y2010 y2025
    48    55    60
 ```
@@ -295,7 +295,8 @@ start_run(cfg, codeCheck = FALSE)
 
 and launch it with `Rscript start.R runscripts=pop_growth submit=direct` (or run
 `Rscript start.R` without arguments for an interactive menu to pick the start script
-and submission type). `start_run` writes the config's settings into `main.gms`, so
+and submission type). Even with arguments, `start.R` first checks for package updates
+and may ask `Update now? (Y/n)`, so answer this question in the terminal. `start_run` writes the config's settings into `main.gms`, so
 running this script also resets the `$setglobal` lines edited during the quick test
 back to their configured values.
 
