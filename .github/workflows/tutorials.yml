@@ -29,8 +29,11 @@ jobs:
         with:
           ruby-version: "3.3" # Gemfile.lock pins jekyll 4.3.3
           bundler-cache: true
+      # GitHub Pages sets site.url; without it absolute_url gives href="" in the header
       - name: Build
-        run: bundle exec jekyll build --strict_front_matter
+        run: |
+          echo 'url: "https://magpiemodel.github.io"' > "$RUNNER_TEMP/_config_ci.yml"
+          bundle exec jekyll build --strict_front_matter --config "_config.yml,$RUNNER_TEMP/_config_ci.yml"
       - name: Check internal links and images of the tutorials
         run: |
           gem install html-proofer -v '~> 5.0' --no-document
@@ -43,6 +46,8 @@ jobs:
 
   # Not meant as a required check: external hosts fail for reasons outside the PR
   # (rate limits, outages, bot blocking), so a red result here needs a look, not a fix in every case.
+  # Root-relative links resolve to file:// and are skipped (htmlproofer checks them).
+  # r-universe.dev answers 403 to bots (Cloudflare), though the pages exist.
   external-links:
     name: External links (advisory)
     runs-on: ubuntu-latest
@@ -55,4 +60,6 @@ jobs:
             --max-retries 3
             --accept '200..=299,429'
             --scheme https --scheme http
+            --root-dir '${{ github.workspace }}'
+            --exclude 'r-universe\.dev'
             '_tutorials/*.md'
