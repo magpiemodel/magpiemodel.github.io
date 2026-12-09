@@ -193,7 +193,7 @@ created, the following postprocessing steps are executed:
 | 2.1. output check                     | Check the output for known problems                             | scripts/output/output\_check.R            |
 | 2.2. disaggregation                   | Disaggregate land use pattern to 0.5° grid                      | scripts/output/extra/disaggregation.R     |
 | 2.3. rds report                       | Create rds and mif report with magpie4 library                  | scripts/output/rds\_report.R              |
-| 2.4. (others)                         | Further scripts if added to `cfg$output`, e.g. validation       | scripts/output/\*.R                       |
+| 2.4. (others)                         | Further scripts if added to `cfg$output`                        | scripts/output/\*.R                       |
 
 Several of these steps will generate terminal output. More information
 in the tutorial [Regional output analysis](t08_regionalOutputAnalysis).
@@ -222,7 +222,7 @@ Here we list some troubles and where to find them:
 | post2.1. | output check                                                     |                                                                              |
 | post2.2. | disaggregation                                                   |                                                                              |
 | post2.3. | rds report                                                       | missing libraries (specially gdx2, gdxrrw, magpie4)                           |
-| post2.4. | (others)                                                         | missing R packages (e.g. ncdf4), for validation: LaTeX not working or missing |
+| post2.4. | (others)                                                         | missing R packages (e.g. ncdf4)                                               |
 
 > **Exercise**: If your run fails, try to find out with the help of
 > terminal output and `full.lst`, `full.log`, what went wrong.

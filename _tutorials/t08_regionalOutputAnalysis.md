@@ -13,24 +13,14 @@ level: 3
 requirements:
   - Local copy of the MAgPIE model (<https://github.com/magpiemodel/magpie>)
   - Have R installed (<https://www.r-project.org/>)
-  - (For validation.pdf creation:) Have Latex installed (e.g., MiKTeX <https://miktex.org/howto/install-miktex>)
   - Have completed a MAgPIE run OR downloaded existing MAgPIE runs (<https://zenodo.org/records/2572620> or <https://zenodo.org/records/5417474>)
 lessonsContent:
   - Use model-internal R-scripts for output analysis.
-  - Know where to find the automated validation PDF and how it is
-    structured.
   - Use the evaluation tool `appResultsLocal` of the library
     `shinyresults`.
   - Use the `magpie4` package for output analysis.
   - Analyse outputs with the `gdx2` package.
 exercises:
-- task: "Open a validation pdf (either in a folder containing your own simulation
-         results, for which you ran the output script `validation short`, or from the
-         evaluation documents of the MAgPIE 4 paper at <https://doi.org/10.5281/zenodo.1485303>) and\n
-         (a) make yourself familiar with the structure of the document and the
-         hierarchy of outputs as displayed by the table of contents and; \n
-         (b) have a look at some figures displaying model outputs of your
-         interest."
 - task: "Execute the model-internal output script `rds report` via the command
           window for a run made with your own model version. This script collects the results of several report-functions -
           that calculate many key output variables like Production, Land Use or
@@ -90,9 +80,8 @@ will have to create an empty output folder first).
 
 The downloaded runs (`PL07_Default` and `PL07_Forestry`) already contain a
 `report.rds`, so you can use them directly with `appResultsLocal`, the `magpie4`
-functions and `readGDX` as shown below. They do not contain a validation PDF, and
-the output scripts of the current model version (e.g. `rds report` or `validation`)
-do not work completely on these old runs. For these steps, please use a run made
+functions and `readGDX` as shown below. The output scripts of the current model
+version (e.g. `rds report`) do not work completely on these old runs. For these steps, please use a run made
 with your own, current version of the model.
 
 There are several ways to assess and evaluate MAgPIE results. This
@@ -196,47 +185,11 @@ see [below](#interactive-scenario-analysis)) are selected via ``cfg$output``:
 cfg$output <- c("output_check", "extra/disaggregation", "rds_report")
 ```
 
-To also create the validation PDF after each run, add *validation\_short*
-(or *validation* for the full version) to this list.
 
-
-## Automated model validation
-
-The automated model validation is an example of output
-analysis based on model-internal scripts (see
-[above](#model-internal-r-scripts-for-output-analysis)).
-If the validation script is executed (either by selection via `cfg$output` as
-explained [above](#model-internal-r-script-selection-in-the-config-file) or
-by execution via the command window as explained
-[above](#manual-execution-of-model-internal-r-scripts),
-a standard evaluation PDF is created that validates numerous
-model outputs with a validation database containing historical data and
-projections for most outputs returned by the model, either visually or
-via statistical tests. A standard evaluation PDF consists of hundreds of
-evaluation outputs and usually has a length of around 1800 pages. By
-evaluating the model outputs on such a broad level rather than focusing
-only on key outputs, it allows getting a more complete picture of the
-corresponding simulation. As an example of such validation files, you
-can download the evaluation documents produced for all runs shown in the
-MAgPIE 4 framework paper (<https://doi.org/10.5281/zenodo.1485303>)
-or run the "validation" or "validation_short" output scripts as explained above.
-
-The table of contents of the validation PDF gives a good overview over
-the model outputs that can be simulated with a MAgPIE standard
-simulation, even though the validation PDF only shows a subset of
-possible model outputs:
-
-![Table of contents of the validation pdf](../assets/images/tutorials/validationPDF_toc.png)
 
 ## Interactive scenario analysis
 
-The automated model validation PDF is a good tool for visually
-evaluating a broad range of model outputs. However, comparison between
-model runs, i.e. between different scenarios, is rather difficult and
-inconvenient with the different model results being scattered across
-different large PDF files.
-
-To overcome this issue, we developed the interactive scenario analysis
+For a visual evaluation of model outputs and the comparison between model runs, i.e. between different scenarios, we developed the interactive scenario analysis
 and evaluation tools appResultsLocal (and appResults for the use within
 the PIK network) as part of the library ``shinyresults``
 (<https://github.com/pik-piam/shinyresults>). It facilitates the evaluation of
@@ -294,7 +247,7 @@ evaluation facilitated by scripts, you can use
 the functionality of the R package **magpie4**
 (<https://github.com/pik-piam/magpie4>). This library contains a list of
 functions for extracting outputs from the MAgPIE model, which are
-also the basis for the generation of the automated validation PDF. For a
+also the basis for the `rds report` used in appResultsLocal. For a
 quick overview of the functions included in the library, you
 can have a look in the folder **magpie4/R**. The following figure shows
 a subset of R-files included in
