@@ -182,6 +182,13 @@ in it.
 At the next start of the model by `Rscript`, the new patch will place
 the file with change inputs according to the changes in the settings.
 
+The input data is only downloaded again if the list of files in `cfg$input`
+changes. If you change the content of a patch but keep its file name, set
+`cfg$force_download <- TRUE` (or give the patch a new name), otherwise the old
+version stays in use. For the NDC example above, MAgPIE recalculates the
+NPI/NDC policies automatically after each new download, so the changed target
+is used in the run.
+
 ## Alternative way of adding a local repository
 
 As an alternative to the steps described above, one can add a local
