@@ -172,17 +172,26 @@
 		position: relative;
 
 		@each $lang, $label in $language-badges {
-			&.language-#{$lang}::before {
-				content: '#{$label}';
-				position: absolute;
-				top: 0.35em;
-				left: 0.5em;
-				font-size: 0.65em;
-				letter-spacing: 0.1em;
-				padding: 0.15em 0.6em;
-				background: transparentize(_palette(highlight), 0.85);
-				color: _palette(highlight);
-				border-radius: _size(border-radius);
+			&.language-#{$lang} {
+				// extra space at the top of the code box, so the badge gets a
+				// header strip of its own instead of overlapping the first line
+				code {
+					padding-top: 2em;
+				}
+
+				&::before {
+					content: '#{$label}';
+					position: absolute;
+					top: 0.5em;
+					left: 0.5em;
+					font-size: 0.65em;
+					line-height: 1;
+					letter-spacing: 0.1em;
+					padding: 0.15em 0.6em;
+					background: transparentize(_palette(highlight), 0.85);
+					color: _palette(highlight);
+					border-radius: _size(border-radius);
+				}
 			}
 		}
 	}
