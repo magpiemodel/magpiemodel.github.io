@@ -154,6 +154,39 @@
 		}
 	}
 
+	// language badge for fenced code blocks. kramdown (GFM input) wraps
+	// highlighted blocks in div.language-<tag>, with the language only
+	// available as a class, so the badge text has to be listed here per
+	// language. blocks without a language tag, or with one rouge does not
+	// know (txt, cmd), render as plain pre/code without that wrapper and
+	// therefore show no badge
+	$language-badges: (
+		'r':		'R',
+		'R':		'R',
+		'bash':		'Bash',
+		'yaml':		'YAML',
+		'md':		'MD'
+	);
+
+	div[class^="language-"] {
+		position: relative;
+
+		@each $lang, $label in $language-badges {
+			&.language-#{$lang}::before {
+				content: '#{$label}';
+				position: absolute;
+				top: 0.35em;
+				right: 0.5em;
+				font-size: 0.65em;
+				letter-spacing: 0.1em;
+				padding: 0.15em 0.6em;
+				background: transparentize(_palette(highlight), 0.85);
+				color: _palette(highlight);
+				border-radius: _size(border-radius);
+			}
+		}
+	}
+
 	hr {
 		border: 0;
 		border-bottom: solid 1px _palette(border);
