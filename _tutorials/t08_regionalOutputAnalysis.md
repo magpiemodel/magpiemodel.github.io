@@ -25,13 +25,14 @@ lessonsContent:
   - Analyse outputs with the `gdx2` package.
 exercises:
 - task: "Open a validation pdf (either in a folder containing your own simulation
-         results or the downloaded MAgPIE simulation runs and\n
+         results, for which you ran the output script `validation short`, or from the
+         evaluation documents of the MAgPIE 4 paper at <https://doi.org/10.5281/zenodo.1485303>) and\n
          (a) make yourself familiar with the structure of the document and the
          hierarchy of outputs as displayed by the table of contents and; \n
          (b) have a look at some figures displaying model outputs of your
          interest."
 - task: "Execute the model-internal output script `rds report` via the command
-          window. This script collects the results of several report-functions -
+          window for a run made with your own model version. This script collects the results of several report-functions -
           that calculate many key output variables like Production, Land Use or
           Yields - and writes them into an rds file."
   solution: "1. open a command window in the main MAgPIE model folder\n
@@ -86,6 +87,13 @@ and copy the folders containing the simulation
 results into the *output* folder of your local version of the MAgPIE
 model (Note: if you freshly cloned the model and did not set up a run yet, you
 will have to create an empty output folder first).
+
+The downloaded runs (`PL07_Default` and `PL07_Forestry`) already contain a
+`report.rds`, so you can use them directly with `appResultsLocal`, the `magpie4`
+functions and `readGDX` as shown below. They do not contain a validation PDF, and
+the output scripts of the current model version (e.g. `rds report` or `validation`)
+do not work completely on these old runs. For these steps, please use a run made
+with your own, current version of the model.
 
 There are several ways to assess and evaluate MAgPIE results. This
 tutorial gives an overview on different tools and options that can be

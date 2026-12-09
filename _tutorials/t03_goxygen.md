@@ -90,10 +90,10 @@ MAgPIE uses the [goxygen] R package, which is based on the concept of the
 
 Inside the MAgPIE folder, renv installs goxygen for you (see below). To get the most
 recent version of the package outside of MAgPIE, you should make sure
-to have the pik-piam R-universe repository in your repository list of your R profile:
+to have the pik-piam CRAN repository in your repository list of your R profile:
 
 ```
-options(repos = c(CRAN = "@CRAN@", pikpiam = "https://pik-piam.r-universe.dev"))
+options(repos = c(CRAN = "@CRAN@", pikpiam = "https://rse.pik-potsdam.de/r/packages"))
 ```
 
 After that you can install it in R via
@@ -102,8 +102,8 @@ After that you can install it in R via
 install.packages("goxygen")
 ```
 
-To use [goxygen] you have to make sure that `pandoc` is installed on your system
-(citation support, formerly the separate `pandoc-citeproc`, is part of pandoc since version 2.11). Installation instructions for pandoc can be found
+To use [goxygen] you have to make sure that `pandoc` is installed on your system.
+Installation instructions for pandoc can be found
 at <https://pandoc.org/>.
 
 For a documentation in PDF you additionally need to make sure to have

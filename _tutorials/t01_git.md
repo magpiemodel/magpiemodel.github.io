@@ -126,7 +126,7 @@ branches and their relationships.
 When you start making your first changes to the code at your local copy,
 we strongly recommend to do a tutorial to get familiar with the basic
 commands in git. You can also have a look on ‘git cheat sheets’ like
-<https://education.github.com/git-cheat-sheet-education.pdf>.
+<https://handbook.gitlab.com/pdfs/press/git-cheat-sheet.pdf>.
 
 Here we just want to draw your attention to: - the branching workflow,
 we kindly ask you to use and - the various working areas of the git
