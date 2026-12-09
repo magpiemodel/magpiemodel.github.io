@@ -18,7 +18,7 @@ lessonsContent:
   - Use model-internal R-scripts for output analysis.
   - Use the evaluation tool `appResultsLocal` of the library
     `shinyresults`.
-  - Use the `magpie4` package for output analysis.
+  - Use the `magpie4` package for output analysis, including an overview of all outputs with `getReport()`.
   - Analyse outputs with the `gdx2` package.
 exercises:
 - task: "Execute the model-internal output script `rds report` via the command
@@ -276,6 +276,26 @@ page:
 
 ![Help page of the carbonstock-function of the magpie4 library](../assets/images/tutorials/magpie4_help_carbonstock.png)
 
+
+### Overview of all available outputs
+
+To see which outputs a MAgPIE run provides, use `magpie4::getReport()`. It
+calls all report functions of `magpie4` and collects their results (several
+thousand variables, e.g. land cover, production, prices and emissions) in one
+object. This takes a few minutes:
+
+``` r
+library(magpie4)
+rep <- getReport("fulldata.gdx")
+vars <- getItems(rep, dim = "variable")
+length(vars)
+grep("^Resources\\|Land Cover", vars, value = TRUE)
+rep["GLO", , "Resources|Land Cover|+|Cropland (million ha)"]
+```
+
+The output script `rds report` writes the same results to the files
+*report.mif* and *report.rds* in the run folder, which are also used by
+`appResultsLocal`.
 
 ## Analyzing outputs with the gdx2 library
 
