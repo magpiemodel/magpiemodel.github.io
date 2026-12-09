@@ -1,0 +1,58 @@
+name: Tutorials
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  front-matter:
+    name: Front matter and code fences
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - run: ruby .github/scripts/check_tutorials.rb
+
+  build:
+    name: Build site and check internal links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3" # Gemfile.lock pins jekyll 4.3.3
+          bundler-cache: true
+      - name: Build
+        run: bundle exec jekyll build --strict_front_matter
+      - name: Check internal links and images of the tutorials
+        run: |
+          gem install html-proofer -v '~> 5.0' --no-document
+          htmlproofer _site/tutorials \
+            --root-dir _site \
+            --checks Links,Images \
+            --disable-external \
+            --no-enforce-https \
+            --allow-hash-href
+
+  # Not meant as a required check: external hosts fail for reasons outside the PR
+  # (rate limits, outages, bot blocking), so a red result here needs a look, not a fix in every case.
+  external-links:
+    name: External links (advisory)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept '200..=299,429'
+            --scheme https --scheme http
+            '_tutorials/*.md'
