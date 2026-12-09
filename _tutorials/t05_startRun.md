@@ -196,7 +196,7 @@ created, the following postprocessing steps are executed:
 | 2.4. (others)                         | Further scripts if added to `cfg$output`                        | scripts/output/\*.R                       |
 
 Several of these steps will generate terminal output. More information
-in the tutorial [Regional output analysis](t08_regionalOutputAnalysis).
+in the tutorial [Regional output analysis](/tutorials/t08-regionaloutputanalysis).
 
 # First ideas for troubleshooting
 

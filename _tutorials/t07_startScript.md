@@ -25,7 +25,7 @@ MAgPIE needs a configuration file to parameterize the model scenario before star
 
 This tutorial introduces the "default" start script and then builds a few simple extensions to it, modifying several parameters by hand. It then introduces the configuration table for when you need preset configurations (e.g. SSPs).
 
-Before writing our own start script, it's important to know the necessary components of one. In the last section of Tutorial 5 ([Starting a MAgPIE run](t05_startRun)), the final exercise is to start a "Default" model run. For this, we first opened a terminal within the base directory of the MAgPIE clone, running the following command:
+Before writing our own start script, it's important to know the necessary components of one. In the last section of Tutorial 5 ([Starting a MAgPIE run](/tutorials/t05-startrun)), the final exercise is to start a "Default" model run. For this, we first opened a terminal within the base directory of the MAgPIE clone, running the following command:
 
 ```bash
 Rscript start.R

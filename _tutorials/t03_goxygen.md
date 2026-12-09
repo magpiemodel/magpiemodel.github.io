@@ -121,7 +121,7 @@ goxygen()
 
 Note that if you do this for the first time, you'll need to wait a few minutes
 for renv to set up the package environment. The goxygen package should show up in the list of installed packages there.
-More details on renv will follow in tutorial [Managing renv](/tutorials/t04_renv).
+More details on renv will follow in tutorial [Managing renv](/tutorials/t04-renv).
 
 By default the function will create a folder `doc` in which the documentation
 in markdown, HTML and PDF format will be stored.

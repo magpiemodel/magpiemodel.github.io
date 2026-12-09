@@ -259,7 +259,7 @@ Exercise: Recalculate a tgz file with a different regional aggregation, using th
 
 ### fullVALIDATION
 
-As stated, retrieveData() also serves to create data for validation, via the shinyresults application or otherwise. In mrtutorial, the example case is fullTUTORIALVALIDATION. This creates a .tgz that contains the ```validation.mif``` file. MAgPIE output tools such as **shinyresults** compare model results with this data, as shown in [Tutorial 8](/tutorials/t08_regionalOutputAnalysis). 
+As stated, retrieveData() also serves to create data for validation, via the shinyresults application or otherwise. In mrtutorial, the example case is fullTUTORIALVALIDATION. This creates a .tgz that contains the ```validation.mif``` file. MAgPIE output tools such as **shinyresults** compare model results with this data, as shown in [Tutorial 8](/tutorials/t08-regionaloutputanalysis). 
 
 ```r
 retrieveData(model = "tutorialvalidation", rev=1, dev = "")
