@@ -78,9 +78,24 @@ settings, defined in `default.cfg` or specified in the run start scripts.
 
 When you open the `modules` folder, you see a long list of the individual
 modules and the `include.gms` file that ensures the inclusion of all modules into the
-`full.gms`. All modules are built similarly and follow the same structure:
+`full.gms`. All modules are built similarly and follow the same structure. As an example,
+this is the technological change module (`13_tc`):
 
-![structure of any module](../assets/images/tutorials/module_struc.png)
+``` bash
+modules/13_tc/                  <- one module
+├── input/                      <- shared input files for all realizations
+│   └── files                   <- list of the input files needed here
+├── endo_jan22/                 <- realization 1
+│   ├── realization.gms
+│   ├── declarations.gms
+│   ├── equations.gms
+│   └── ...
+├── exo/                        <- realization 2
+│   ├── realization.gms
+│   ├── declarations.gms
+│   └── ...
+└── module.gms                  <- module description, list of realizations
+```
 
   - An `input` folder with shared input files used by all realizations
   - `realization` folders containing the source code of each realization
