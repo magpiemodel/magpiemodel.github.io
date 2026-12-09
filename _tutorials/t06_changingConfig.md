@@ -71,10 +71,21 @@ update MAgPIE settings before starting a model run. You will learn how to
 It is expected that the participants of the workshop have already set-up a
 MAgPIE clone \[1\] from the latest MAgPIE version available on GitHub \[2\].
 The main model folder should contain the folders and files shown in the
-following figure (note that depending on your settings for hidden files, 
+following list (note that depending on your settings for hidden files, 
 folders and files starting with `.` might not be shown):
 
-![Contents of folder where MAgPIE is cloned](../assets/images/tutorials/t06_MAgPIE_folder.png)
+``` bash
+.devcontainer/   .github/   core/      renv/      standalone/
+.githooks/       config/    modules/   scripts/
+
+.Rbuildignore    .lintr          CITATION.cff   Makefile             main.gms
+.Rprofile        .renvignore     DESCRIPTION    README.md            output.R
+.codeCheck       .zenodo.json    Dockerfile     data-changelog.csv   start.R
+.gitattributes   CHANGELOG.md    LICENSE        literature.bib
+.gitignore                                      logo.png
+```
+
+After the first model start, the folders `input` and `output` are added.
 
 The MAgPIE config file is called **default.cfg** and located within the 
 **config folder**. To open the MAgPIE config file follow the following

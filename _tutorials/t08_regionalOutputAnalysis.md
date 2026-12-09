@@ -124,15 +124,61 @@ Rscript output.R
 You are now asked to choose the simulation run for which you would like to
 execute an output script.
 
-![Selection of model runs](../assets/images/tutorials/Rscript_output_runselection.png)
+``` bash
+Choose runs:
+1: all
+2: default_2026-12-08_14.31.07
+3: SSP1_2026-12-08_15.02.44
+4: SSP2_2026-12-08_15.02.51
+5: Search by the pattern.
+Number:
+```
 
 Next, you can choose which output scripts you want to execute:
 
-![Selection of model-internal output scripts](../assets/images/tutorials/Rscript_output_scriptselection.png)
+``` bash
+Main selection of MAgPIE output scripts
+ ---------------------------------------------------------------------
+ -> Scripts in this selection are actively managed and work out of  <-
+ -> the box. Please provide a yml header to your script specifying  <-
+ -> "description" and "comparison script", otherwise it may not be  <-
+ ->                      processed correctly.                       <-
+ ---------------------------------------------------------------------
+ 1:          output check | check output for known problems
+ 2:            rds report | extract report in rds and mif format from
+                          | run
+ 3:          merge report | Merges report.mif files from several runs
+                          | into a single mif file
+ 4:        rds report iso | extract report in rds format from run
+ 5:            validation | creates a validation pdf file for a run
+                          | (long version - single crop types)
+ 6:      validation short | creates a validation pdf file for a run
+                          | (short version - aggregated crop types)
+ 7: comparison validation | Creates an validation pdf out of several
+                          | runs
+ 8:        runBlackmagicc | Append MAGICC7 warming pathways to a
+                          | MAgPIE run's report.mif
+ 9:       validation cell | Comparison at cellular level of land and
+                          | crop types with LUH3 and MAPSPAM
+
+Alternatively, choose a output script from another selection:
+10:                 extra | Additional MAgPIE output scripts
+11:              projects | Project-specific MAgPIE output scripts
+12:            deprecated | Deprecated scripts
+Choose a output script or folder:
+```
 
 The last step is to select the run submission type, e.g. “Direct execution”:
 
-![Selection of run submission type](../assets/images/tutorials/Rscript_output_submissiontype.png)
+``` bash
+Choose submission type:
+1: Direct execution
+2: Background execution
+3: Debug mode
+Number:
+```
+
+On a computer cluster with SLURM, further submission types (e.g. `SLURM priority`) are listed.
 
 Now, the selected script will be executed. After completion, the results are
 written in the respective folder of the simulation run inside the
