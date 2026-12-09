@@ -28,6 +28,8 @@ layer for data handling in R (check [renv](https://rstudio.github.io/renv/)). Th
 Moreover, this nested structure leads to some characteristics in code
 execution, that should be understood to do basic troubleshooting.
 
+If you still need to set up MAgPIE, follow the instructions in the [README.md in the MAgPIE repository](https://github.com/magpiemodel/magpie#how-to-install). If you use Windows and MacOS, you might be able to make use of an [experimental setup script](https://github.com/magpiemodel/setup-magpie) that will take care of setting up MAgPIE and all its dependencies for you.
+
 # Start Scripts
 
 To run the model execute within a terminal (cmd for Windows, shell for
